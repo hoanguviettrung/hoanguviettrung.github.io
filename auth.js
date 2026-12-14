@@ -600,7 +600,7 @@ function showAuthOverlay() {
     <div class="auth-split">
       <div class="auth-info">
         <div>
-          <img src="banner-center.jpg" alt="Trung Tâm Ngoại Ngữ Việt Trung" class="auth-info-banner">
+          <img src="banner-center.jpg?v=18" alt="Trung Tâm Ngoại Ngữ Việt Trung" class="auth-info-banner">
           <div style="margin-top:14px">
             <div class="auth-info-gov">Uỷ ban Nhân dân Tỉnh Nghệ An · Sở Giáo dục & Đào tạo Nghệ An</div>
             <div class="auth-info-title">TRUNG TÂM NGOẠI NGỮ VIỆT TRUNG</div>
