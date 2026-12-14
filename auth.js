@@ -597,42 +597,67 @@ function showAuthOverlay() {
   ov.style.display = 'flex';
   const isDemo = AUTH.mode !== 'firebase';
   ov.innerHTML = `
-    <div class="auth-card">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:16px">
-        <span class="xmas-ribbon">🎄 Chúc Mừng Giáng Sinh · 圣诞快乐 🎅</span>
-        <div style="width:52px;height:52px;border-radius:16px;background:#B91C1C;color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(185,28,28,.28)">中</div>
-        <div style="font-size:19px;font-weight:800;color:#0F172A">${CENTER_BRAND.name}</div>
-        <div style="font-size:12.5px;color:#64748B;font-weight:600">${CENTER_BRAND.sub}</div>
-      </div>
-
-      <div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:5px">Mã học viên hoặc Email</div>
-      <input id="loginId" class="auth-in" placeholder="VD: HV001 hoặc admin@hoanguviettrung.vn" autocomplete="username">
-
-      <div style="font-size:13px;font-weight:700;color:#334155;margin:12px 0 5px">Mật khẩu</div>
-      <input id="loginPass" type="password" class="auth-in" placeholder="Nhập mật khẩu trung tâm cấp" autocomplete="current-password">
-
-      <div id="loginErr" style="color:#DC2626;font-size:12.5px;font-weight:600;margin-top:8px;min-height:18px"></div>
-
-      <button id="loginSubmit" class="btn" style="margin-top:6px">🔐 Đăng nhập vào hệ thống</button>
-      <div style="text-align:center;margin-top:10px">
-        <button type="button" id="forgotPwBtn" style="border:0;background:none;color:#2563EB;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline">Quên mật khẩu? Gửi link đặt lại qua Email</button>
-      </div>
-
-      ${isDemo ? `
-        <div style="margin-top:16px;padding:12px;border-radius:14px;background:#FFFBEB;border:1px solid #FDE68A;font-size:12px;color:#92400E;line-height:1.5">
-          <b>🧪 Đang ở Chế độ Demo (chưa dán mã Firebase)</b><br>
-          Bấm nhanh bên dưới để trải nghiệm ngay giao diện Giáo viên & Học viên:
-          <div style="display:flex;gap:6px;margin-top:8px">
-            <button type="button" class="demo-fill" data-u="admin@trungtam.vn" data-p="123456" style="flex:1;border:1px solid #F59E0B;background:#fff;color:#92400E;border-radius:10px;padding:7px 6px;font-size:11.5px;font-weight:700;cursor:pointer">👨‍🏫 Vào Giáo viên</button>
-            <button type="button" class="demo-fill" data-u="HV001" data-p="123456" style="flex:1;border:1px solid #3B82F6;background:#fff;color:#1D4ED8;border-radius:10px;padding:7px 6px;font-size:11.5px;font-weight:700;cursor:pointer">🎓 Vào HV001</button>
-            <button type="button" class="demo-fill" data-u="HV005" data-p="123456" style="flex:1;border:1px solid #EF4444;background:#fff;color:#B91C1C;border-radius:10px;padding:7px 6px;font-size:11.5px;font-weight:700;cursor:pointer">🔒 Thử HV khóa</button>
+    <div class="auth-split">
+      <div class="auth-info">
+        <div>
+          <img src="banner-center.jpg" alt="Trung Tâm Ngoại Ngữ Việt Trung" class="auth-info-banner">
+          <div style="margin-top:14px">
+            <div class="auth-info-gov">Uỷ ban Nhân dân Tỉnh Nghệ An · Sở Giáo dục & Đào tạo Nghệ An</div>
+            <div class="auth-info-title">TRUNG TÂM NGOẠI NGỮ VIỆT TRUNG</div>
+            <div class="auth-info-zh">越-中外语训练中心</div>
           </div>
         </div>
-      ` : `
-        <div style="margin-top:14px;text-align:center;font-size:12px;color:#64748B">
-          ☁️ Đã kết nối Firebase Cloud · Liên hệ Giáo viên nếu quên mật khẩu
+
+        <div class="auth-info-list">
+          <div>✅ Chuyên đào tạo tiếng Trung cho mọi lứa tuổi, mọi nhu cầu</div>
+          <div>✅ Chuyên luyện thi <b>TOCFL, HSK 1–5</b> dự bị du học Đài Loan, Trung Quốc</div>
+          <div>✅ Tích hợp hệ thống ôn từ vựng SRS, luyện nghe – chấm nói & thi thử 4 kỹ năng</div>
         </div>
-      `}
+
+        <div class="auth-info-contact">
+          <div>📍 <b>Địa chỉ:</b> Số 18 - Km2 - Đại Lộ V.I Lê Nin - TP. Vinh</div>
+          <div>📞 <b>Điện thoại:</b> <a href="tel:02383966886">02383.966.886</a> · <b>Hotline:</b> <a href="tel:0977769922">09777.69922</a></div>
+          <div>📘 <b>Facebook:</b> Hoa Ngữ Việt Trung · 🌐 <a href="https://hoctiengtrungtaivinh.com" target="_blank" rel="noopener">hoctiengtrungtaivinh.com</a></div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:16px">
+          <span class="xmas-ribbon">🎄 Chúc Mừng Giáng Sinh · 圣诞快乐 🎅</span>
+          <div style="width:52px;height:52px;border-radius:16px;background:#B91C1C;color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(185,28,28,.28)">中</div>
+          <div style="font-size:19px;font-weight:800;color:#0F172A">${CENTER_BRAND.name}</div>
+          <div style="font-size:12.5px;color:#64748B;font-weight:600">${CENTER_BRAND.sub}</div>
+        </div>
+
+        <div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:5px">Mã học viên hoặc Email</div>
+        <input id="loginId" class="auth-in" placeholder="VD: HV001 hoặc admin@hoanguviettrung.vn" autocomplete="username">
+
+        <div style="font-size:13px;font-weight:700;color:#334155;margin:12px 0 5px">Mật khẩu</div>
+        <input id="loginPass" type="password" class="auth-in" placeholder="Nhập mật khẩu trung tâm cấp" autocomplete="current-password">
+
+        <div id="loginErr" style="color:#DC2626;font-size:12.5px;font-weight:600;margin-top:8px;min-height:18px"></div>
+
+        <button id="loginSubmit" class="btn" style="margin-top:6px">🔐 Đăng nhập vào hệ thống</button>
+        <div style="text-align:center;margin-top:10px">
+          <button type="button" id="forgotPwBtn" style="border:0;background:none;color:#2563EB;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline">Quên mật khẩu? Gửi link đặt lại qua Email</button>
+        </div>
+
+        ${isDemo ? `
+          <div style="margin-top:16px;padding:12px;border-radius:14px;background:#FFFBEB;border:1px solid #FDE68A;font-size:12px;color:#92400E;line-height:1.5">
+            <b>🧪 Đang ở Chế độ Demo (chưa dán mã Firebase)</b><br>
+            Bấm nhanh bên dưới để trải nghiệm ngay giao diện Giáo viên & Học viên:
+            <div style="display:flex;gap:6px;margin-top:8px">
+              <button type="button" class="demo-fill" data-u="admin@trungtam.vn" data-p="123456" style="flex:1;border:1px solid #F59E0B;background:#fff;color:#92400E;border-radius:10px;padding:7px 6px;font-size:11.5px;font-weight:700;cursor:pointer">👨‍🏫 Vào Giáo viên</button>
+              <button type="button" class="demo-fill" data-u="HV001" data-p="123456" style="flex:1;border:1px solid #3B82F6;background:#fff;color:#1D4ED8;border-radius:10px;padding:7px 6px;font-size:11.5px;font-weight:700;cursor:pointer">🎓 Vào HV001</button>
+              <button type="button" class="demo-fill" data-u="HV005" data-p="123456" style="flex:1;border:1px solid #EF4444;background:#fff;color:#B91C1C;border-radius:10px;padding:7px 6px;font-size:11.5px;font-weight:700;cursor:pointer">🔒 Thử HV khóa</button>
+            </div>
+          </div>
+        ` : `
+          <div style="margin-top:14px;text-align:center;font-size:12px;color:#64748B">
+            ☁️ Đã kết nối Firebase Cloud · Liên hệ Giáo viên nếu quên mật khẩu
+          </div>
+        `}
+      </div>
     </div>`;
 
   const idEl = $('#loginId'), pwEl = $('#loginPass'), errEl = $('#loginErr'), subBtn = $('#loginSubmit');
