@@ -1,4 +1,4 @@
-const C='hoc-zh-v20',F=['./','index.html','app.js','speech.js','data.js','sentences.js','topics-data.js','topics.js','exam.js','firebase-config.js','auth.js','admin.js','manifest.json','icon.png','bg-xmas-login.jpg','bg-xmas-app.jpg','banner-center.jpg'];
+const C='hoc-zh-v21',F=['./','index.html','app.js','speech.js','data.js','sentences.js','topics-data.js','grammar-data.js','topics.js','grammar.js','exam.js','firebase-config.js','auth.js','admin.js','manifest.json','icon.png','bg-xmas-login.jpg','bg-xmas-app.jpg','banner-center.jpg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
